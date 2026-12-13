@@ -526,7 +526,7 @@ class GitUp:
             return False
 
         for path in result.stdout.split('\n'):
-            path = path.strip()
+            path = GitUp._normalize_git_path(path.strip())
             if not path:
                 continue
             if not os.path.isabs(path):
